@@ -1,82 +1,57 @@
-# ⚡ Fleet Energy Ingestion
+# ⚡ Energy Hub Service
 
-A high-performance system for ingesting and analyzing EV fleet telemetry.
+A streamlined, high-performance telemetry engine for managing energy data across mobile assets and fixed nodes.
 
-## Steps to Start 
+## 🚀 Get Started in 5 Simple Steps
 
 1.  **Clone the Repository**
     ```bash
     git clone https://github.com/Rajuk75/fei_api.git
     ```
 
-2.  **Go to Directory**
+2.  **Enter Directory**
     ```bash
-    cd fei_api
+    cd energy-hub-service
     ```
 
-3.  **Run with Docker**
+3.  **Launch with Docker**
     ```bash
     docker compose up --build
     ```
-    *Wait for it to start. The API will be available at `http://localhost:3000`.*
+
+4.  **Ingest Mobile Data**
+    **POST** `http://localhost:3000/v1/telemetry/vehicle`
+    ```json
+    {
+      "unitId": "MOBILE-HUB-001",
+      "soc": 92.0,
+      "voltage": 450,
+      "current": 120,
+      "location": {"latitude": 28.6, "longitude": 77.3}
+    }
+    ```
+
+5.  **Check Insights**
+    **GET** `http://localhost:3000/v1/analytics/performance/MOBILE-HUB-001`
 
 ---
 
-## Testing the API
+## 🛠️ API Reference
 
-You can use Postman or `curl` to test.
+### 📡 Mobile Stream (DC)
+- **POST** `/v1/telemetry/vehicle` -> Ingest `unitId` readings.
+- **GET** `/v1/telemetry/vehicle/:unitId/latest` -> Fetch current status.
 
-### 1. Ingest Vehicle Data (DC)
-**POST** `http://localhost:3000/v1/telemetry/vehicle`
-```json
-{
-  "vehicleId": "EV-TEST-001",
-  "soc": 85.5,
-  "kwhDeliveredDc": 120.5,
-  "voltage": 400,
-  "current": 100,
-  "temperature": 30,
-  "speed": 0,
-  "odometer": 5000,
-  "location": {"latitude": 28.5, "longitude": 77.2}
-}
-```
+### 🏠 Fixed Node (AC)
+- **POST** `/v1/telemetry/meter` -> Ingest `nodeId` readings.
+- **GET** `/v1/telemetry/meter/:nodeId/latest` -> Fetch node status.
 
-### 2. Ingest Meter Data (AC)
-**POST** `http://localhost:3000/v1/telemetry/meter`
-```json
-{
-  "meterId": "METER-001",
-  "energyConsumed": 140.0,
-  "voltage": 230,
-  "power": 11,
-  "current": 48,
-  "status": "charging",
-  "timestamp": "2023-10-27T10:00:00Z"
-}
-```
-
-### 3. Check Performance
-**GET** `http://localhost:3000/v1/analytics/performance/EV-TEST-001`
+### 📊 Engine Reports
+- **GET** `/v1/analytics/performance/:unitId` -> Efficiency insights.
 
 ---
 
-## Tech Stack 
--   **PostgreSQL** (Database)
--   **Docker** (Containerization)
-
----
-
-##  Architecture 
-
-We made a few key decisions to make this system fast and scalable:
-
-1.  **Dual Storage (Hot & Cold Store):**
-    *   **Hot Store:** We keep a separate table just for the *latest* status. This makes checking "Current Status" instant, instead of searching millions of history records.
-    *   **Cold Store:** We save *every single* data point in a history table for deep analysis later.
-
-2.  **Efficient Analytics:**
-    *   We use SQL aggregation to calculate efficiency (DC vs AC) directly in the database, avoiding slow loops in the code.
-
-3.  **Dockerized:**
-    *   The entire app and database run in containers, so it works on any machine without "it works on my machine" issues.
+## 🏗️ Architecture Design
+- **Dual Store:** Separate high-speed "Current State" table and long-term "History Log".
+- **Db-Native Logic:** Efficiency calculations handled via SQL for maximum speed.
+- **Containerized:** Full environment parity using Docker.

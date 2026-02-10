@@ -1,13 +1,13 @@
 import { Entity, Column, PrimaryGeneratedColumn, Index } from 'typeorm';
 
 @Entity('vehicle_telemetry')
-@Index(['vehicleId', 'timestamp']) // Optimize analytical queries
+@Index(['unitId', 'timestamp']) // Optimize analytical queries
 export class VehicleTelemetry {
     @PrimaryGeneratedColumn('uuid')
     id: string;
 
     @Column({ name: 'vehicle_id', nullable: true })
-    vehicleId: string;
+    unitId: string;
 
     @Column('float', { nullable: true })
     soc: number;

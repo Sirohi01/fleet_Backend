@@ -1,14 +1,14 @@
 import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, UpdateDateColumn, Index } from 'typeorm';
 
 @Entity('meter_telemetry')
-@Index(['meterId', 'timestamp']) // Optimize for time-series queries per meter
+@Index(['nodeId', 'timestamp']) // Optimize for time-series queries per meter
 export class MeterTelemetry {
     @PrimaryGeneratedColumn('uuid')
     id: string;
 
     @Column()
     @Index()
-    meterId: string;
+    nodeId: string;
 
     @Column({ type: 'float' })
     energyConsumed: number; // kWh

@@ -3,7 +3,7 @@ import { Entity, Column, PrimaryColumn, UpdateDateColumn } from 'typeorm';
 @Entity('meter_status')
 export class MeterStatus {
     @PrimaryColumn()
-    meterId: string;
+    nodeId: string;
 
     @Column('float')
     kwhConsumedAc: number;

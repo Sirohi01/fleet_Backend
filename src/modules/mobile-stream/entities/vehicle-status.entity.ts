@@ -3,7 +3,7 @@ import { Entity, Column, PrimaryColumn, UpdateDateColumn } from 'typeorm';
 @Entity('vehicle_status')
 export class VehicleStatus {
     @PrimaryColumn({ name: 'vehicle_id' })
-    vehicleId: string;
+    unitId: string;
 
     @Column('float')
     soc: number;

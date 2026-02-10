@@ -6,9 +6,9 @@ import { AppService } from './app.service';
 import { databaseConfig } from './config/database.config';
 import { logger } from './utils/logger';
 import { DataSource } from 'typeorm';
-import { VehicleTelemetryModule } from './modules/vehicle-telemetry/vehicle-telemetry.module';
-import { MeterTelemetryModule } from './modules/meter-telemetry/meter-telemetry.module';
-import { AnalyticsModule } from './modules/analytics/analytics.module';
+import { MobileStreamModule } from './modules/mobile-stream/mobile-stream.module';
+import { FixedNodeModule } from './modules/fixed-node/fixed-node.module';
+import { InsightModule } from './modules/engine-reports/engine-reports.module';
 
 @Module({
   imports: [
@@ -22,9 +22,9 @@ import { AnalyticsModule } from './modules/analytics/analytics.module';
     TypeOrmModule.forRoot(databaseConfig()),
 
     // Feature modules
-    VehicleTelemetryModule,
-    MeterTelemetryModule,
-    AnalyticsModule,
+    MobileStreamModule,
+    FixedNodeModule,
+    InsightModule,
   ],
   controllers: [AppController],
   providers: [AppService],

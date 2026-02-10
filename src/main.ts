@@ -21,8 +21,8 @@ async function bootstrap() {
 
   await app.listen(config.PORT);
 
-  // Use Winston logger.info()
-  logger.info(`🚀 Fleet Energy Ingestion Server running on port ${config.PORT}`, { context: 'Bootstrap' });
+  // Logger info
+  logger.info(`[Main] Server running on port ${config.PORT}`);
 }
 bootstrap();
 

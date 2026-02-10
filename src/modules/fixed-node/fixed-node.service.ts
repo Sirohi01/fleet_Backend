@@ -7,22 +7,22 @@ import { CreateMeterTelemetryDto } from './dto/create-meter-telemetry.dto';
 import { logger } from '../../utils/logger';
 
 @Injectable()
-export class MeterTelemetryService {
+export class NodeDataProcessor {
     constructor(
         @InjectRepository(MeterTelemetry)
-        private readonly meterTelemetryRepo: Repository<MeterTelemetry>,
+        private readonly nodeRepo: Repository<MeterTelemetry>,
         @InjectRepository(MeterStatus)
-        private readonly meterStatusRepo: Repository<MeterStatus>,
+        private readonly nodeStatusRepo: Repository<MeterStatus>,
     ) { }
 
     async createMeterTelemetry(dto: CreateMeterTelemetryDto): Promise<MeterTelemetry> {
-        logger.info(`meter-telemetry.service.ts >> createMeterTelemetry() >> Ingesting for: ${dto.meterId}`);
+        logger.info(`[NodeSync] Processing input for sensor: ${dto.nodeId}`);
 
-        const telemetry = this.meterTelemetryRepo.create(dto);
-        const saved = await this.meterTelemetryRepo.save(telemetry);
+        const reading = this.nodeRepo.create(dto);
+        const saved = await this.nodeRepo.save(reading);
 
-        await this.meterStatusRepo.save({
-            meterId: dto.meterId,
+        await this.nodeStatusRepo.save({
+            nodeId: dto.nodeId,
             kwhConsumedAc: dto.energyConsumed,
             voltage: dto.voltage,
             current: dto.current,
@@ -31,20 +31,20 @@ export class MeterTelemetryService {
             lastUpdated: new Date()
         });
 
-        logger.info(`meter-telemetry.service.ts >> createMeterTelemetry() >> Cold & Hot store updated for: ${saved.id}`);
+        logger.info(`[NodeSync] Node stores updated for ID: ${saved.id}`);
         return saved;
     }
 
-    async getLatestByMeter(meterId: string): Promise<MeterTelemetry | null> {
-        return await this.meterTelemetryRepo.findOne({
-            where: { meterId },
+    async getLatestByMeter(nodeId: string): Promise<MeterTelemetry | null> {
+        return await this.nodeRepo.findOne({
+            where: { nodeId },
             order: { timestamp: 'DESC' },
         });
     }
 
-    async getHistoryByMeter(meterId: string, limit: number): Promise<MeterTelemetry[]> {
-        return await this.meterTelemetryRepo.find({
-            where: { meterId },
+    async getHistoryByMeter(nodeId: string, limit: number): Promise<MeterTelemetry[]> {
+        return await this.nodeRepo.find({
+            where: { nodeId },
             order: { timestamp: 'DESC' },
             take: limit,
         });

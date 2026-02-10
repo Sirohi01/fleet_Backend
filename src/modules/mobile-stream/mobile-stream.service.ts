@@ -7,22 +7,22 @@ import { CreateVehicleTelemetryDto } from './dto/create-vehicle-telemetry.dto';
 import { logger } from '../../utils/logger';
 
 @Injectable()
-export class VehicleTelemetryService {
+export class MobileDataProcessor {
     constructor(
         @InjectRepository(VehicleTelemetry)
-        private readonly vehicleTelemetryRepo: Repository<VehicleTelemetry>,
+        private readonly dataRepo: Repository<VehicleTelemetry>,
         @InjectRepository(VehicleStatus)
-        private readonly vehicleStatusRepo: Repository<VehicleStatus>,
+        private readonly statusRepo: Repository<VehicleStatus>,
     ) { }
 
     async createVehicleTelemetry(dto: CreateVehicleTelemetryDto): Promise<VehicleTelemetry> {
-        logger.info(`vehicle-telemetry.service.ts >> createVehicleTelemetry() >> Ingesting for: ${dto.vehicleId}`);
+        logger.info(`[FleetSync] Processing input for asset: ${dto.unitId}`);
 
-        const telemetry = this.vehicleTelemetryRepo.create(dto);
-        const saved = await this.vehicleTelemetryRepo.save(telemetry);
+        const reading = this.dataRepo.create(dto);
+        const saved = await this.dataRepo.save(reading);
 
-        await this.vehicleStatusRepo.save({
-            vehicleId: dto.vehicleId,
+        await this.statusRepo.save({
+            unitId: dto.unitId,
             soc: dto.soc,
             kwhDeliveredDc: dto.kwhDeliveredDc || 0,
             batteryTemp: dto.temperature,
@@ -32,20 +32,20 @@ export class VehicleTelemetryService {
             lastUpdated: new Date()
         });
 
-        logger.info(`vehicle-telemetry.service.ts >> createVehicleTelemetry() >> Cold & Hot store updated for: ${saved.id}`);
+        logger.info(`[FleetSync] Stores updated for ID: ${saved.id}`);
         return saved;
     }
 
-    async getLatestByVehicle(vehicleId: string): Promise<VehicleTelemetry | null> {
-        return await this.vehicleTelemetryRepo.findOne({
-            where: { vehicleId },
+    async getLatestByVehicle(unitId: string): Promise<VehicleTelemetry | null> {
+        return await this.dataRepo.findOne({
+            where: { unitId },
             order: { timestamp: 'DESC' },
         });
     }
 
-    async getHistoryByVehicle(vehicleId: string, limit: number): Promise<VehicleTelemetry[]> {
-        return await this.vehicleTelemetryRepo.find({
-            where: { vehicleId },
+    async getHistoryByVehicle(unitId: string, limit: number): Promise<VehicleTelemetry[]> {
+        return await this.dataRepo.find({
+            where: { unitId },
             order: { timestamp: 'DESC' },
             take: limit,
         });

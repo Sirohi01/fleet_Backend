@@ -4,7 +4,7 @@ import { Type } from 'class-transformer';
 export class CreateMeterTelemetryDto {
     @IsString()
     @IsNotEmpty({ message: 'Meter ID is required' })
-    meterId: string;
+    nodeId: string;
 
     @IsNumber()
     @Min(0, { message: 'Energy consumed cannot be negative' })

@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { MeterTelemetryController } from './meter-telemetry.controller';
-import { MeterTelemetryService } from './meter-telemetry.service';
+import { FixedNodeHandler } from './fixed-node.controller';
+import { NodeDataProcessor } from './fixed-node.service';
 import { MeterTelemetry } from './entities/meter-telemetry.entity';
 import { MeterStatus } from './entities/meter-status.entity';
 
@@ -9,8 +9,8 @@ import { MeterStatus } from './entities/meter-status.entity';
     imports: [
         TypeOrmModule.forFeature([MeterTelemetry, MeterStatus]),
     ],
-    controllers: [MeterTelemetryController],
-    providers: [MeterTelemetryService],
-    exports: [MeterTelemetryService]
+    controllers: [FixedNodeHandler],
+    providers: [NodeDataProcessor],
+    exports: [NodeDataProcessor]
 })
-export class MeterTelemetryModule { }
+export class FixedNodeModule { }

@@ -23,7 +23,7 @@ class LocationDto {
 export class CreateVehicleTelemetryDto {
     @IsNotEmpty()
     @IsString()
-    vehicleId: string;
+    unitId: string;
 
     @IsNotEmpty()
     @IsNumber()
