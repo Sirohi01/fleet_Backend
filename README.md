@@ -6,7 +6,7 @@ A streamlined, high-performance telemetry engine for managing energy data across
 
 1.  **Clone the Repository**
     ```bash
-    git clone https://github.com/Rajuk75/fei_api.git
+    git clone https://github.com/Sirohi01/fleet_Backend.git
     ```
 
 2.  **Enter Directory**
