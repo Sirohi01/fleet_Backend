@@ -1,12 +1,12 @@
 services:
   postgres:
     image: postgres:15-alpine
-    container_name: fleet_postgres
+    container_name: vault_db
     restart: always
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: fleet_energy_db
+      POSTGRES_DB: vault_data
     ports:
       - '5432:5432'
     volumes:
@@ -21,7 +21,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: fleet_app
+    container_name: vault_service
     restart: always
     ports:
       - '3000:3000'
@@ -31,7 +31,7 @@ services:
       DB_PORT: 5432
       DB_USERNAME: postgres
       DB_PASSWORD: postgres
-      DB_NAME: fleet_energy_db
+      DB_NAME: vault_data
     depends_on:
       postgres:
         condition: service_healthy

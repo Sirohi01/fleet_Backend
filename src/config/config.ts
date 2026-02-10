@@ -13,7 +13,7 @@ export const config = {
     DB_PORT: parseInt(process.env.DB_PORT || '5432', 10),
     DB_USERNAME: process.env.DB_USERNAME || 'postgres',
     DB_PASSWORD: process.env.DB_PASSWORD || 'postgres',
-    DB_NAME: process.env.DB_NAME || 'fleet_energy_db',
+    DB_NAME: process.env.DB_NAME || 'vault_data',
     DB_SSL: process.env.DB_SSL === 'true',
 
     // Logging
